@@ -123,7 +123,7 @@ sudo usermod -aG dialout "$USER"
 Docker 会从源码构建前端和 Go 服务，首次构建需要能够访问 npm 与 Go 依赖源。
 
 ```bash
-git clone <你的仓库地址> air780e-sms-center
+git clone https://github.com/yonghogao/air780e-sms-center.git air780e-sms-center
 cd air780e-sms-center
 
 cp config.example.yaml config.yaml
