@@ -1,0 +1,28 @@
+services:
+  uart_sms_forwarder:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+      # Debian 虚拟机是 amd64 用默认；若是 ARM 小主机改为 arm64
+      args:
+        TARGETOS: linux
+        TARGETARCH: amd64
+    image: uart_sms_forwarder:local
+    container_name: uart_sms_forwarder
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+
+    # 设备到了以后取消注释，并改成实际串口路径
+    # devices:
+    #   - /dev/ttyUSB0:/dev/ttyUSB0
+    # privileged: true   # 若串口权限不够可临时打开
+
+    environment:
+      - TZ=Asia/Shanghai

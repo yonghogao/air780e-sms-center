@@ -1,0 +1,42 @@
+# Git 相关
+.git
+.gitignore
+
+# IDE 相关
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# bin 由发布构建按需生成
+
+# 前端相关
+web/node_modules
+web/.next
+web/.turbo
+web/dist
+web/.cache
+
+# 日志和数据库
+*.log
+logs/
+*.db
+data/
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+
+# 文档
+*.md
+
+# 配置文件（除了 config.example.yaml）
+config.yaml
+
+# Go 相关
+*.test
+*.out
+vendor/
+go.sum.bak
